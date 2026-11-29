@@ -46,13 +46,13 @@ while true; do
 done &
 pid1=$!
 
-# Simulate a user with an invalid email and password every 25 seconds
-while true; do
-  result=$(execute_curl "-X PUT \"$host/api/auth\" -d '{\"email\":\"unknown@jwt.com\", \"password\":\"bad\"}' -H 'Content-Type: application/json'")
-  echo "Logging in with invalid credentials..." $result
-  sleep 25
-done &
-pid2=$!
+# Simulate a user with an invalid email and password every 60 seconds
+# while true; do
+#   result=$(execute_curl "-X PUT \"$host/api/auth\" -d '{\"email\":\"unknown@jwt.com\", \"password\":\"bad\"}' -H 'Content-Type: application/json'")
+#   echo "Logging in with invalid credentials..." $result
+#   sleep 60
+# done &
+# pid2=$!
 
 # Simulate a franchisee logging in every two minutes
 while true; do
@@ -65,7 +65,7 @@ while true; do
 done &
 pid3=$!
 
-# Simulate a diner ordering a pizza every 50 seconds
+# Simulate a diner ordering a pizza every 40 seconds
 while true; do
   token=$(login "d@jwt.com" "diner")
   echo "Login diner..." $( [ -z "$token" ] && echo "false" || echo "true" )
@@ -74,7 +74,7 @@ while true; do
   sleep 10
   result=$(execute_curl "-X DELETE $host/api/auth -H \"Authorization: Bearer $token\"")
   echo "Logging out diner..." $result
-  sleep 5
+  sleep 30
 done &
 pid4=$!
 
@@ -99,5 +99,6 @@ pid4=$!
 
 
 # Wait for the background processes to complete
-wait $pid1 $pid2 $pid3 $pid4 
+wait $pid1 $pid3 $pid4 
 # $pid5
+# $pid2
